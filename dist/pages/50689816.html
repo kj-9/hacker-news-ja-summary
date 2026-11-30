@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If you want failover to work well, use it often - Hacker News日本語要約</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #fff7ed;
+            --surface: #ffffff;
+            --text: #1f2933;
+            --muted: #667085;
+            --border: #f0dfcf;
+            --accent: #ff6600;
+            --accent-strong: #e45a00;
+            --accent-soft: #fff0e4;
+            --shadow-sm: 0 1px 2px rgba(31, 41, 51, 0.06), 0 1px 3px rgba(31, 41, 51, 0.08);
+            --shadow-md: 0 16px 40px rgba(31, 41, 51, 0.10);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', Roboto, sans-serif;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+            line-height: 1.75;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(255, 102, 0, 0.14), transparent 34rem),
+                linear-gradient(180deg, #fffaf4 0%, var(--bg) 44%, #fff 100%);
+        }
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,246,237,0.94));
+            border: 1px solid rgba(255, 102, 0, 0.14);
+            border-radius: 8px;
+            padding: 28px 72px 28px 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+        .dark-mode-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            line-height: 1;
+            box-shadow: var(--shadow-sm);
+        }
+        .title {
+            font-size: clamp(1.65rem, 4vw, 2.35rem);
+            line-height: 1.25;
+            margin: 14px 0 12px;
+            color: var(--text);
+        }
+        .meta {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+        .original-link {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            box-shadow: 0 8px 18px rgba(255, 102, 0, 0.22);
+        }
+        .original-link:hover {
+            background: var(--accent-strong);
+        }
+        .content {
+            margin-top: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .content p {
+            margin: 0 0 1.05em;
+        }
+        .content ul,
+        .content ol {
+            padding-left: 1.4rem;
+        }
+        .content li {
+            margin: 0.45em 0;
+        }
+        .content a {
+            color: var(--accent-strong);
+            text-underline-offset: 3px;
+        }
+        .content code {
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.1em 0.35em;
+        }
+        .content h2 {
+            color: var(--accent);
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+            margin-top: 32px;
+            line-height: 1.35;
+        }
+        .footer {
+            margin-top: 28px;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9em;
+        }
+        .back-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .footer a {
+            color: var(--accent);
+        }
+        @media (max-width: 640px) {
+            body {
+                padding: 16px 12px 28px;
+            }
+            .header {
+                padding: 68px 18px 24px;
+            }
+            .content {
+                padding: 20px;
+            }
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            color-scheme: dark;
+            --bg: #0f1218;
+            --surface: #171b23;
+            --text: #f2f4f7;
+            --muted: #aab3c2;
+            --border: #2a3240;
+            --accent: #ff9a4d;
+            --accent-strong: #ffb274;
+            --accent-soft: rgba(255, 154, 77, 0.14);
+            background:
+                radial-gradient(circle at top left, rgba(255, 154, 77, 0.14), transparent 34rem),
+                linear-gradient(180deg, #141923 0%, var(--bg) 58%, #0c0f14 100%);
+            color: var(--text);
+        }
+        body.dark-mode .header {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.36);
+        }
+        body.dark-mode .dark-mode-toggle {
+            background: rgba(32, 38, 49, 0.82);
+            border-color: var(--border);
+            color: var(--text);
+        }
+        body.dark-mode .title {
+            color: var(--text);
+        }
+        body.dark-mode .meta,
+        body.dark-mode .footer {
+            color: var(--muted);
+        }
+        body.dark-mode .original-link {
+            background: var(--accent);
+            color: #121212;
+        }
+        body.dark-mode .original-link:hover {
+            background: var(--accent-strong);
+        }
+        body.dark-mode .content,
+        body.dark-mode .footer {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+        }
+        body.dark-mode .content h2 {
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+        body.dark-mode .back-link,
+        body.dark-mode .footer a {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle dark mode">🌓</button>
+        <a href="../index.html" class="back-link">← 記事一覧に戻る</a>
+        <h1 class="title">If you want failover to work well, use it often</h1>
+        <div class="meta">
+            投稿日: 2026年11月30日 | ランク: 4
+        </div>
+        <a href="https://bencane.com/posts/2026-11-25-failover-often/" target="_blank" class="original-link">元記事を読む</a>
+    </div>
+    
+    <div class="content">
+        <p>このHacker Newsのコメントスレッドは、「もしフェイルオーバーを恐れるなら、それは十分に頻繁に行われていない証拠だ」という主張を中心に展開しています。多くのコメントが、フェイルオーバーや災害復旧（DR）テストを定期的に、あるいは継続的に実施することの重要性を強調しています。</p>
+<h2>フェイルオーバーとDRテストの重要性</h2>
+<p>コメントの多くは、フェイルオーバーが実際に機能することを保証するために、頻繁なテストが不可欠であると主張しています。
+*   多くの企業は、停止がエンジニアリングチームに影響を与えるため、フェイルオーバーをテストしたがらない、という指摘があります。しかし、実際の停止は財務的損害につながることが多く、継続的なフェイルオーバーが重要であると強調されています。
+*   「頻繁にスイッチして定着させる」ことがフェイルオーバーを信頼する唯一の方法であり、半年ごとの切り替えが最低限で、より頻繁な方が良いとされています。
+*   RAIDアレイからハードディスクを抜き取るなどの「電源コードを抜く」テストや、クラスター全体を新しいリージョンに移行するクラウドでのDRドリルも推奨されています。
+*   かつてDR Dayが毎年行われ、スタッフのドキュメントの盲点を発見するのに役立ったという経験も共有されています。</p>
+<h2>定期的な再起動と更新</h2>
+<p>システムやコンポーネントを定期的に再起動または更新することの利点についても議論されています。
+*   クラスターでのローリングリブートは、パッチ適用のためだけでなく、HA（高可用性）を信頼するためにも推奨されています。
+*   「強制的な週ごとのローテーション」や「ノードの継続的なチャーン」は、メモリリークを隠すためではなく、システムの安定性向上のために非常に効果的であるとされています。
+*   高い信頼性が求められる環境では、プロダクションでの稼働時間がテストされた時間よりも長くなることを避けるべきだという意見もあります。これは、メモリリークだけでなく、カウンターオーバーフローなどの潜在的な問題を防ぐためです。
+*   「もし痛いなら、もっと頻繁にやれ」というMartin Fowlerの言葉が引用され、頻度が高まると困難が減るという考えが共有されています。</p>
+<h2>実装の課題とビジネスケース</h2>
+<p>フェイルオーバーとDRの実施における課題や、そのビジネスケースに関する議論も活発です。
+*   フェイルオーバーは潜在的な顧客中断を意味するため、言葉で言うほど簡単ではないという意見があります。しかし、「良いフェイルオーバーは顧客中断ゼロを意味する」と反論されています。
+*   予算の確保がフェイルオーバープロトコルの開発と実行の難関であると指摘されています。並行環境でのドリルが提案されていますが、本番環境を意味のある形でシミュレートすることの難しさも挙げられています。
+*   「信頼性は後から追加するのが難しい」という意見があり、Kubernetesのようなツールが信頼性を容易にし、より良いプラクティスにつながるとされています。
+*   一方、すべてのアプリケーションが最高レベルの信頼性を必要とするわけではなく、「過剰な設計」や「対策の積み重ね」が、少数のユーザーしかいないウェブアプリにとっては過剰なオーバヘッドとなる可能性も指摘されています。ビジネスケースを明確にすることが重要です。</p>
+<h2>カオスエンジニアリングとアクティブ/アクティブアーキテクチャ</h2>
+<p>高度な信頼性実現のためのアプローチも紹介されています。
+*   NetflixのChaos Monkeyのように意図的に障害を導入するカオスエンジニアリングや、「Failure Fridays」といった取り組みが、システムの信頼性を検証するために有効であると説明されています。
+*   公共クラウドにおけるアクティブ/アクティブなロードバランシングの哲学、つまりすべてのサイトが常にライブトラフィックを処理している状態は、フェイルオーバーパスが継続的にテストされていることを意味します。これにより、監査における「テスト頻度」の質問に「常に」と答えることができる、という具体例が挙げられています。</p>
+<h2>まとめ</h2>
+<p>このスレッドは、システムの可用性と信頼性を確保するために、フェイルオーバーや災害復旧（DR）のテストを「常に」「頻繁に」実施することの重要性を力説しています。多くのコメントが、テストを怠ると本番環境での深刻な問題につながることを指摘し、ハードウェアのテストからシステム全体のDRドリル、さらにはカオスエンジニアリングまで、様々なアプローチを提案しています。また、定期的な再起動や、アクティブ/アクティブアーキテクチャの採用を通じて、リカバリパスを日常的に実行することが理想的であるとの意見が共有されています。一方で、全てのシステムに過剰な信頼性対策を施す必要はなく、ビジネスケースとコストのバランスを考慮すべきだという現実的な視点も示されています。最終的には、「もしそれを恐れるなら、それは十分に頻繁に行われていない証拠だ」という考え方が、システム運用における継続的な改善とテストの文化を促す重要な原則として強調されています。</p>
+    </div>
+    
+    <div class="footer">
+        <p><a href="../rss.xml">RSS フィード</a> | <a href="https://github.com/kj-9/hacker-news-ja-summary">GitHub</a></p>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                darkModeToggle.textContent = '☀️';
+            } else {
+                body.classList.remove('dark-mode');
+                darkModeToggle.textContent = '🌓';
+            }
+        };
+
+        darkModeToggle.addEventListener('click', () => {
+            const isDarkMode = body.classList.contains('dark-mode');
+            const newTheme = isDarkMode ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else if (prefersDark) {
+                applyTheme('dark');
+            }
+        });
+    </script>
+</body>
+</html>

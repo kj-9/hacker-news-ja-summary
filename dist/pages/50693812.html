@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The US Lock of the Web: Let&#x27;s Talk about Let&#x27;s Encrypt - Hacker News日本語要約</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #fff7ed;
+            --surface: #ffffff;
+            --text: #1f2933;
+            --muted: #667085;
+            --border: #f0dfcf;
+            --accent: #ff6600;
+            --accent-strong: #e45a00;
+            --accent-soft: #fff0e4;
+            --shadow-sm: 0 1px 2px rgba(31, 41, 51, 0.06), 0 1px 3px rgba(31, 41, 51, 0.08);
+            --shadow-md: 0 16px 40px rgba(31, 41, 51, 0.10);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', Roboto, sans-serif;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+            line-height: 1.75;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(255, 102, 0, 0.14), transparent 34rem),
+                linear-gradient(180deg, #fffaf4 0%, var(--bg) 44%, #fff 100%);
+        }
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,246,237,0.94));
+            border: 1px solid rgba(255, 102, 0, 0.14);
+            border-radius: 8px;
+            padding: 28px 72px 28px 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+        .dark-mode-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            line-height: 1;
+            box-shadow: var(--shadow-sm);
+        }
+        .title {
+            font-size: clamp(1.65rem, 4vw, 2.35rem);
+            line-height: 1.25;
+            margin: 14px 0 12px;
+            color: var(--text);
+        }
+        .meta {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+        .original-link {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            box-shadow: 0 8px 18px rgba(255, 102, 0, 0.22);
+        }
+        .original-link:hover {
+            background: var(--accent-strong);
+        }
+        .content {
+            margin-top: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .content p {
+            margin: 0 0 1.05em;
+        }
+        .content ul,
+        .content ol {
+            padding-left: 1.4rem;
+        }
+        .content li {
+            margin: 0.45em 0;
+        }
+        .content a {
+            color: var(--accent-strong);
+            text-underline-offset: 3px;
+        }
+        .content code {
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.1em 0.35em;
+        }
+        .content h2 {
+            color: var(--accent);
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+            margin-top: 32px;
+            line-height: 1.35;
+        }
+        .footer {
+            margin-top: 28px;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9em;
+        }
+        .back-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .footer a {
+            color: var(--accent);
+        }
+        @media (max-width: 640px) {
+            body {
+                padding: 16px 12px 28px;
+            }
+            .header {
+                padding: 68px 18px 24px;
+            }
+            .content {
+                padding: 20px;
+            }
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            color-scheme: dark;
+            --bg: #0f1218;
+            --surface: #171b23;
+            --text: #f2f4f7;
+            --muted: #aab3c2;
+            --border: #2a3240;
+            --accent: #ff9a4d;
+            --accent-strong: #ffb274;
+            --accent-soft: rgba(255, 154, 77, 0.14);
+            background:
+                radial-gradient(circle at top left, rgba(255, 154, 77, 0.14), transparent 34rem),
+                linear-gradient(180deg, #141923 0%, var(--bg) 58%, #0c0f14 100%);
+            color: var(--text);
+        }
+        body.dark-mode .header {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.36);
+        }
+        body.dark-mode .dark-mode-toggle {
+            background: rgba(32, 38, 49, 0.82);
+            border-color: var(--border);
+            color: var(--text);
+        }
+        body.dark-mode .title {
+            color: var(--text);
+        }
+        body.dark-mode .meta,
+        body.dark-mode .footer {
+            color: var(--muted);
+        }
+        body.dark-mode .original-link {
+            background: var(--accent);
+            color: #121212;
+        }
+        body.dark-mode .original-link:hover {
+            background: var(--accent-strong);
+        }
+        body.dark-mode .content,
+        body.dark-mode .footer {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+        }
+        body.dark-mode .content h2 {
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+        body.dark-mode .back-link,
+        body.dark-mode .footer a {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle dark mode">🌓</button>
+        <a href="../index.html" class="back-link">← 記事一覧に戻る</a>
+        <h1 class="title">The US Lock of the Web: Let&#x27;s Talk about Let&#x27;s Encrypt</h1>
+        <div class="meta">
+            投稿日: 2026年11月30日 | ランク: 10
+        </div>
+        <a href="https://ache.one/notes/the-us-lock-of-the-web" target="_blank" class="original-link">元記事を読む</a>
+    </div>
+    
+    <div class="content">
+        <p>このコメントスレッドでは、元の記事が主張するLet's Encryptの「米国の独占」という点に対し、その利便性、運営の実態、そして地政学的な意味合いについて、様々な意見が交わされています。</p>
+<h2>Let's Encryptの利便性とウェブセキュリティへの貢献</h2>
+<p>多くのユーザーは、Let's EncryptがウェブサイトのHTTPS設定を劇的に簡素化し、無料かつ自動でSSL/TLS証明書を提供することで、ウェブのセキュリティ向上に大きく貢献したことに感謝しています。以前は、証明書の取得は高価で手作業が多く、煩雑なプロセスでした。Caddyのようなツールと組み合わせることで、さらに簡単にHTTPSを導入できるようになったという意見もあります。また、Let's Encryptが非営利団体である点も評価されています。</p>
+<h2>「米国の独占」という主張への反論と代替の可能性</h2>
+<p>元の記事の「Let's Encryptが米国の独占である」という主張に対し、多くの反論が寄せられました。これは「無料で競争する者がいない」だけであり、ACMEプロトコルは実装が容易であるため、資金があれば他の誰でも独自のCAを構築できるはずだという意見があります。Let's Encryptの年間予算は約700万ドルと比較的安価であり、欧州企業を含む多くの組織が資金提供できると指摘されています。また、欧州の厳しい規制が、Let's Encryptのような組織が欧州で設立されることを阻害している可能性も挙げられています。既存のCAに簡単に切り替えることができるため、特定のCAに縛られる必要はないという意見もあります。</p>
+<h2>証明書と地政学的な影響</h2>
+<p>コメントスレッドでは、証明書発行が持つ地政学的な意味合いについても深く掘り下げられています。インターネットの根幹が米国に由来するという歴史的な背景が指摘され、欧州が独自のインフラを持つべきだという意見が出ました。特に、証明書の有効期限が短縮される傾向が、経済を屈服させるための「非致死性の武器」として利用され得るという鋭い指摘がありました。例えば、特定の国へのサポートが停止された場合、短命な証明書は事実上の「タイマー」となり、その国のウェブサイト運営に深刻な影響を与える可能性があります。これが、EUが独自の証明書発行機関を持つべき理由の一つとして挙げられています。</p>
+<h2>元の記事自体への批判</h2>
+<p>一部のコメントは、元の記事の構成や論旨について批判的です。記事のユーザーエクスペリエンス（UX）が悪く、ランダムにサイドバーが閉じたりテキストが移動したりすると指摘されています。また、記事がLet's Encrypt自体に焦点を当てすぎているが、より重要な問題はRootプログラムの集中化であるという意見や、記事の論旨が不明瞭であるという指摘もありました。皮肉なことに、記事がホストされているサイト自体がLet's Encryptの証明書を使用している点も言及されています。</p>
+<h2>まとめ</h2>
+<p>コメントスレッドは、Let's Encryptの無料かつ簡便なサービスがウェブセキュリティに果たした多大な貢献を認めつつも、元の記事が提起した「米国の独占」という問題に対して多角的な視点を提供しています。その背景には、無料サービス故の競争の不在、欧州の規制環境、そして証明書発行が地政学的なツールとなり得るという、より深い懸念が存在します。特に、短命な証明書が持つ「非致死性の武器」としての側面は、多くのユーザーにとって新たな視点をもたらし、EUのような地域が独自のインフラを持つべきだという議論を強める結果となっています。</p>
+    </div>
+    
+    <div class="footer">
+        <p><a href="../rss.xml">RSS フィード</a> | <a href="https://github.com/kj-9/hacker-news-ja-summary">GitHub</a></p>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                darkModeToggle.textContent = '☀️';
+            } else {
+                body.classList.remove('dark-mode');
+                darkModeToggle.textContent = '🌓';
+            }
+        };
+
+        darkModeToggle.addEventListener('click', () => {
+            const isDarkMode = body.classList.contains('dark-mode');
+            const newTheme = isDarkMode ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else if (prefersDark) {
+                applyTheme('dark');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banned from Google? - Hacker News日本語要約</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #fff7ed;
+            --surface: #ffffff;
+            --text: #1f2933;
+            --muted: #667085;
+            --border: #f0dfcf;
+            --accent: #ff6600;
+            --accent-strong: #e45a00;
+            --accent-soft: #fff0e4;
+            --shadow-sm: 0 1px 2px rgba(31, 41, 51, 0.06), 0 1px 3px rgba(31, 41, 51, 0.08);
+            --shadow-md: 0 16px 40px rgba(31, 41, 51, 0.10);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', Roboto, sans-serif;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+            line-height: 1.75;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(255, 102, 0, 0.14), transparent 34rem),
+                linear-gradient(180deg, #fffaf4 0%, var(--bg) 44%, #fff 100%);
+        }
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,246,237,0.94));
+            border: 1px solid rgba(255, 102, 0, 0.14);
+            border-radius: 8px;
+            padding: 28px 72px 28px 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+        .dark-mode-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            line-height: 1;
+            box-shadow: var(--shadow-sm);
+        }
+        .title {
+            font-size: clamp(1.65rem, 4vw, 2.35rem);
+            line-height: 1.25;
+            margin: 14px 0 12px;
+            color: var(--text);
+        }
+        .meta {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+        .original-link {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            box-shadow: 0 8px 18px rgba(255, 102, 0, 0.22);
+        }
+        .original-link:hover {
+            background: var(--accent-strong);
+        }
+        .content {
+            margin-top: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .content p {
+            margin: 0 0 1.05em;
+        }
+        .content ul,
+        .content ol {
+            padding-left: 1.4rem;
+        }
+        .content li {
+            margin: 0.45em 0;
+        }
+        .content a {
+            color: var(--accent-strong);
+            text-underline-offset: 3px;
+        }
+        .content code {
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.1em 0.35em;
+        }
+        .content h2 {
+            color: var(--accent);
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+            margin-top: 32px;
+            line-height: 1.35;
+        }
+        .footer {
+            margin-top: 28px;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9em;
+        }
+        .back-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .footer a {
+            color: var(--accent);
+        }
+        @media (max-width: 640px) {
+            body {
+                padding: 16px 12px 28px;
+            }
+            .header {
+                padding: 68px 18px 24px;
+            }
+            .content {
+                padding: 20px;
+            }
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            color-scheme: dark;
+            --bg: #0f1218;
+            --surface: #171b23;
+            --text: #f2f4f7;
+            --muted: #aab3c2;
+            --border: #2a3240;
+            --accent: #ff9a4d;
+            --accent-strong: #ffb274;
+            --accent-soft: rgba(255, 154, 77, 0.14);
+            background:
+                radial-gradient(circle at top left, rgba(255, 154, 77, 0.14), transparent 34rem),
+                linear-gradient(180deg, #141923 0%, var(--bg) 58%, #0c0f14 100%);
+            color: var(--text);
+        }
+        body.dark-mode .header {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.36);
+        }
+        body.dark-mode .dark-mode-toggle {
+            background: rgba(32, 38, 49, 0.82);
+            border-color: var(--border);
+            color: var(--text);
+        }
+        body.dark-mode .title {
+            color: var(--text);
+        }
+        body.dark-mode .meta,
+        body.dark-mode .footer {
+            color: var(--muted);
+        }
+        body.dark-mode .original-link {
+            background: var(--accent);
+            color: #121212;
+        }
+        body.dark-mode .original-link:hover {
+            background: var(--accent-strong);
+        }
+        body.dark-mode .content,
+        body.dark-mode .footer {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+        }
+        body.dark-mode .content h2 {
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+        body.dark-mode .back-link,
+        body.dark-mode .footer a {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle dark mode">🌓</button>
+        <a href="../index.html" class="back-link">← 記事一覧に戻る</a>
+        <h1 class="title">Banned from Google?</h1>
+        <div class="meta">
+            投稿日: 2026年11月30日 | ランク: 6
+        </div>
+        <a href="https://bannedfromgoogle.com/" target="_blank" class="original-link">元記事を読む</a>
+    </div>
+    
+    <div class="content">
+        <p>Googleアカウントの突然の停止（BAN）に対する懸念が高まっており、Googleサービスからの脱却を目指す人々のための代替サービスや移行方法についての議論がHacker Newsで活発に行われています。投稿者は、GoogleからBANされた、またはその懸念を持つ人々のための代替サービスをまとめたウェブサイトを公開し、それが議論のきっかけとなりました。</p>
+<h2>GoogleからのBANと代替への移行の必要性</h2>
+<p>多くのユーザーがGoogleアカウントの突然の停止（BAN）を経験したり、その可能性を強く懸念しています。Gmail、Google Photos、Authenticatorといった主要サービスからの脱却が議論されており、AuthenticatorやGoogle Photosの代替は比較的容易である一方、Gmailの代替は「巨大なタスク」と認識されています。実際に、セキュリティ強化のためにパスキーを追加したりパスワードを変更したりしただけでBANされたケースも報告されており、Googleの自動化された検知システムへの不信感が募っています。推奨される代替サービスとしては、Google Photosの代わりにImmich、Gmailの代わりにFastmailやカスタムドメインでの自己ホスト、Authenticatorの代わりにAegis Authenticatorなどが挙げられています。</p>
+<h2>Gmailからの移行方法と課題</h2>
+<p>Gmailからの移行は、登録しているウェブサイトの多さから困難に思えるものの、実際に移行したユーザーからは「思ったより大変ではなかった」という声も聞かれます。段階的な移行方法が提案されており、例えば、新しいメールアドレスに転送設定を行い、Gmailに届くメールから順に必要なアカウントのメールアドレスを変更していく手法が有効とされています。カスタムドメインを使用することで、特定のメールプロバイダーに縛られずにサービスを柔軟に移行できるメリットが強調されており、Fastmailのようなサービスが人気です。自己ホスティングメールの成功例も報告されていますが、IPレピュテーションの管理やスパム対策、セキュリティパッチ適用など、専門知識と継続的なメンテナンスが必要なため、一般的なユーザーにはハードルが高いと認識されています。</p>
+<h2>GoogleのBANポリシーとサポート体制への批判</h2>
+<p>GoogleのBAN基準は不明確であり、ユーザーからは誤検知による突然のBANに対する強い不満が表明されています。セキュリティ強化の試みや古いアカウントの久しぶりの利用がBANのトリガーになるケースも報告されており、一度BANされると人間のサポートにアクセスすることが非常に困難であり、アカウント回復の選択肢がほとんどないことが問題視されています。このサポートの欠如は、ユーザーの生活に深刻な影響を与える可能性があると指摘されており、Googleが不正行為の防止を理由にBANを行うことは理解できるものの、誤検知の場合の対応やユーザーへの情報開示が不十分であると批判されています。</p>
+<h2>Googleの公共事業体としての規制の議論</h2>
+<p>Googleが現代社会において「事実上の公共事業体」のような存在になっているため、そのBANポリシーには規制が必要だという意見が多数寄せられています。メールアドレスの可搬性（transferability）の義務化や、BANされた場合にデータ転送やメール転送を許可する制度の導入が提言されています。Googleが主要なサービスプロバイダーである場合、警告なしのBANや、明確な規約違反なしのBANは許されるべきではないという考えがあり、EUのような規制機関がこの問題に対処すべきだという期待も表明されています。</p>
+<h2>まとめ</h2>
+<p>Hacker Newsのコメントスレッドは、Googleからの突然のBANへの深い懸念と、それに伴うデジタルアイデンティティ喪失のリスクを浮き彫りにしています。多くのユーザーがGmailやGoogle Photosなどの代替サービスへの移行を模索し、カスタムドメインを利用したメールサービスやセルフホスティングといった具体的な方法が議論されました。特に、Googleの不明瞭なBAN基準、人間の介入がないサポート体制、そして一度BANされた場合の回復の困難さに対する強い不満が表明されています。これらの問題から、Googleを現代の「公共事業体」と見なし、その運営に対して法的規制を求める声も上がっています。全体として、Googleへの過度な依存から脱却し、デジタルライフのコントロールを取り戻そうとする動きが加速していることが示されています。</p>
+    </div>
+    
+    <div class="footer">
+        <p><a href="../rss.xml">RSS フィード</a> | <a href="https://github.com/kj-9/hacker-news-ja-summary">GitHub</a></p>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                darkModeToggle.textContent = '☀️';
+            } else {
+                body.classList.remove('dark-mode');
+                darkModeToggle.textContent = '🌓';
+            }
+        };
+
+        darkModeToggle.addEventListener('click', () => {
+            const isDarkMode = body.classList.contains('dark-mode');
+            const newTheme = isDarkMode ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else if (prefersDark) {
+                applyTheme('dark');
+            }
+        });
+    </script>
+</body>
+</html>
