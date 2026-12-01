@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initial Assessment of Anthropic&#x27;s Findings on Lattice Cryptography - Hacker News日本語要約</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #fff7ed;
+            --surface: #ffffff;
+            --text: #1f2933;
+            --muted: #667085;
+            --border: #f0dfcf;
+            --accent: #ff6600;
+            --accent-strong: #e45a00;
+            --accent-soft: #fff0e4;
+            --shadow-sm: 0 1px 2px rgba(31, 41, 51, 0.06), 0 1px 3px rgba(31, 41, 51, 0.08);
+            --shadow-md: 0 16px 40px rgba(31, 41, 51, 0.10);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', Roboto, sans-serif;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+            line-height: 1.75;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(255, 102, 0, 0.14), transparent 34rem),
+                linear-gradient(180deg, #fffaf4 0%, var(--bg) 44%, #fff 100%);
+        }
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,246,237,0.94));
+            border: 1px solid rgba(255, 102, 0, 0.14);
+            border-radius: 8px;
+            padding: 28px 72px 28px 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+        .dark-mode-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            line-height: 1;
+            box-shadow: var(--shadow-sm);
+        }
+        .title {
+            font-size: clamp(1.65rem, 4vw, 2.35rem);
+            line-height: 1.25;
+            margin: 14px 0 12px;
+            color: var(--text);
+        }
+        .meta {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+        .original-link {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            box-shadow: 0 8px 18px rgba(255, 102, 0, 0.22);
+        }
+        .original-link:hover {
+            background: var(--accent-strong);
+        }
+        .content {
+            margin-top: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .content p {
+            margin: 0 0 1.05em;
+        }
+        .content ul,
+        .content ol {
+            padding-left: 1.4rem;
+        }
+        .content li {
+            margin: 0.45em 0;
+        }
+        .content a {
+            color: var(--accent-strong);
+            text-underline-offset: 3px;
+        }
+        .content code {
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.1em 0.35em;
+        }
+        .content h2 {
+            color: var(--accent);
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+            margin-top: 32px;
+            line-height: 1.35;
+        }
+        .footer {
+            margin-top: 28px;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9em;
+        }
+        .back-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .footer a {
+            color: var(--accent);
+        }
+        @media (max-width: 640px) {
+            body {
+                padding: 16px 12px 28px;
+            }
+            .header {
+                padding: 68px 18px 24px;
+            }
+            .content {
+                padding: 20px;
+            }
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            color-scheme: dark;
+            --bg: #0f1218;
+            --surface: #171b23;
+            --text: #f2f4f7;
+            --muted: #aab3c2;
+            --border: #2a3240;
+            --accent: #ff9a4d;
+            --accent-strong: #ffb274;
+            --accent-soft: rgba(255, 154, 77, 0.14);
+            background:
+                radial-gradient(circle at top left, rgba(255, 154, 77, 0.14), transparent 34rem),
+                linear-gradient(180deg, #141923 0%, var(--bg) 58%, #0c0f14 100%);
+            color: var(--text);
+        }
+        body.dark-mode .header {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.36);
+        }
+        body.dark-mode .dark-mode-toggle {
+            background: rgba(32, 38, 49, 0.82);
+            border-color: var(--border);
+            color: var(--text);
+        }
+        body.dark-mode .title {
+            color: var(--text);
+        }
+        body.dark-mode .meta,
+        body.dark-mode .footer {
+            color: var(--muted);
+        }
+        body.dark-mode .original-link {
+            background: var(--accent);
+            color: #121212;
+        }
+        body.dark-mode .original-link:hover {
+            background: var(--accent-strong);
+        }
+        body.dark-mode .content,
+        body.dark-mode .footer {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+        }
+        body.dark-mode .content h2 {
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+        body.dark-mode .back-link,
+        body.dark-mode .footer a {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle dark mode">🌓</button>
+        <a href="../index.html" class="back-link">← 記事一覧に戻る</a>
+        <h1 class="title">Initial Assessment of Anthropic&#x27;s Findings on Lattice Cryptography</h1>
+        <div class="meta">
+            投稿日: 2026年12月01日 | ランク: 2
+        </div>
+        <a href="https://cirg.org/statements/1/" target="_blank" class="original-link">元記事を読む</a>
+    </div>
+    
+    <div class="content">
+        <p>今回のHacker Newsのコメントは、Anthropic社がAIを使って格子暗号の新しい量子攻撃を発見したというニュースに対する様々な意見を要約したものです。多くのコメントは、この発見が当初の誇大広告や憶測に比べて「大したことない（nothing-burger）」ものであると評価しています。</p>
+<h2>「大したことない（Nothing-burger）」という評価</h2>
+<p>多くのコメント投稿者は、Anthropic社による今回の発表を「大したことない（nothing-burger）」と評価しています。これは、今回の発見が「銀河的アルゴリズム（galactic algorithm）」であり、実用的な意味での暗号解読には全く至らないためです。このアルゴリズムを実行するには、宇宙の原子数を超えるような途方もない数の量子ビットやゲート操作が必要とされており、現在の技術では実現不可能とされています。そのため、現行のNIST標準のポスト量子暗号システムに直ちに影響を与えるものではないという見方が支配的です。</p>
+<h2>Anthropicのマーケティング戦略とFUD</h2>
+<p>多くのユーザーは、Anthropic社がこの発見について、不必要に「恐怖、不確実性、疑念（FUD: Fear, Uncertainty, Doubt）」を煽り、大げさに宣伝したと批判しています。21人のトップ暗号学者が集まって「暗号インシデント対応グループ（CIRG）」が結成され、情報開示について議論されたという経緯は、多くの人々にとって「茶番劇」や「マーケティング戦略」と映りました。特に、発表前の数週間にわたり「RSAが破られたかもしれない」といった憶測がソーシャルメディア上で広まったことに対し、Anthropic社が速やかに事実を説明しなかったことへの不満が表明されています。このような戦略は、同社の株価を吊り上げるためのものだという指摘も複数見られます。</p>
+<h2>ポスト量子暗号（PQC）の現状と推奨</h2>
+<p>今回の発表は、現在のNIST標準に採用されているML-KEMのような「構造化格子」に基づく暗号システムに対する量子攻撃の理論的な脆弱性を示唆するものではありますが、実用的な脅威にはなりません。CIRGの声明自体も、「ポスト量子暗号への移行を続けること」と「既存のシステムへの依存を続けるよりも、NIST標準を採用すること」を推奨しています。また、「多様な設計に基づく追加の公開鍵暗号システムを標準化すること」の重要性が強調されており、これはML-KEM以外の選択肢（例えばNTRU PrimeやFrodoKEMのような非構造化格子暗号）の必要性を示唆しています。TLSにおけるML-KEMのハイブリッド実装（X25519MLKEM768）やSSHにおけるNTRU Primeの採用といった進展も言及されています。</p>
+<h2>「Harvest Now, Decrypt Later (HNDL)」の懸念</h2>
+<p>多くのコメントで「Harvest Now, Decrypt Later (HNDL)」という概念が議論されています。これは、将来量子コンピューターが登場した際に現在の暗号化された通信を復号するために、今からデータを収集・保存するという脅威モデルです。パーフェクトフォワードシークレシー（PFS）がこの脅威をどの程度軽減できるかについても議論があり、PFSが将来的な秘密鍵の漏洩から保護するものの、基盤となる数学的問題が効率的に解決された場合には保護できないという見解が示されています。しかし、通信の多くは将来的に価値を失うこと、そして大規模なデータ保存と復号が依然として極めて困難であることから、多くの人々にとっては現実的な脅威ではないという意見も出ています。</p>
+<h2>AIによる数学的発見のインパクトと将来</h2>
+<p>今回の発表は、AIが数学的証明や暗号解読の分野で新たな発見を（たとえそれが理論的なものであっても）生み出す能力を示したことに対して、複雑な感情を呼び起こしています。一部のユーザーは、AIが将来的に暗号システムに現実的な脅威を与える可能性に懸念を表明していますが、一方で、現在のモデルが生成する「銀河的アルゴリズム」は、まだ人間の手による最適化や実用的な効率化には遠いという冷静な見方も存在します。AIメーカー自身がこのような最先端の研究を行い、その成果を発表する現状についても、賛否両論が巻き起こっています。</p>
+<h2>まとめ</h2>
+<p>Anthropic社の格子暗号に関する最新の発見は、現行のNIST標準に準拠したポスト量子暗号システムに直ちに実用的な脅威を与えるものではない「銀河的アルゴリズム」であると広く評価されています。しかし、この発表を巡る誇大広告と情報開示の遅れは、多くのコミュニティメンバーからAnthropicのマーケティング戦略に対する批判を呼びました。ポスト量子暗号への移行は推奨され続ける一方で、多様なアルゴリズムの標準化と暗号の俊敏性（crypto agility）の重要性が強調されています。また、将来的なHNDL攻撃の可能性が議論されましたが、多くの人にとって現実的な脅威とまでは見なされていません。この出来事は、AIが暗号学研究に与える影響と、その成果をどのように開示・評価すべきかについて、重要な問いを投げかけています。</p>
+    </div>
+    
+    <div class="footer">
+        <p><a href="../rss.xml">RSS フィード</a> | <a href="https://github.com/kj-9/hacker-news-ja-summary">GitHub</a></p>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                darkModeToggle.textContent = '☀️';
+            } else {
+                body.classList.remove('dark-mode');
+                darkModeToggle.textContent = '🌓';
+            }
+        };
+
+        darkModeToggle.addEventListener('click', () => {
+            const isDarkMode = body.classList.contains('dark-mode');
+            const newTheme = isDarkMode ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else if (prefersDark) {
+                applyTheme('dark');
+            }
+        });
+    </script>
+</body>
+</html>
