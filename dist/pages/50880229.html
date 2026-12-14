@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release - Hacker News日本語要約</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #fff7ed;
+            --surface: #ffffff;
+            --text: #1f2933;
+            --muted: #667085;
+            --border: #f0dfcf;
+            --accent: #ff6600;
+            --accent-strong: #e45a00;
+            --accent-soft: #fff0e4;
+            --shadow-sm: 0 1px 2px rgba(31, 41, 51, 0.06), 0 1px 3px rgba(31, 41, 51, 0.08);
+            --shadow-md: 0 16px 40px rgba(31, 41, 51, 0.10);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', Roboto, sans-serif;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+            line-height: 1.75;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(255, 102, 0, 0.14), transparent 34rem),
+                linear-gradient(180deg, #fffaf4 0%, var(--bg) 44%, #fff 100%);
+        }
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,246,237,0.94));
+            border: 1px solid rgba(255, 102, 0, 0.14);
+            border-radius: 8px;
+            padding: 28px 72px 28px 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+        .dark-mode-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            line-height: 1;
+            box-shadow: var(--shadow-sm);
+        }
+        .title {
+            font-size: clamp(1.65rem, 4vw, 2.35rem);
+            line-height: 1.25;
+            margin: 14px 0 12px;
+            color: var(--text);
+        }
+        .meta {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+        .original-link {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            box-shadow: 0 8px 18px rgba(255, 102, 0, 0.22);
+        }
+        .original-link:hover {
+            background: var(--accent-strong);
+        }
+        .content {
+            margin-top: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .content p {
+            margin: 0 0 1.05em;
+        }
+        .content ul,
+        .content ol {
+            padding-left: 1.4rem;
+        }
+        .content li {
+            margin: 0.45em 0;
+        }
+        .content a {
+            color: var(--accent-strong);
+            text-underline-offset: 3px;
+        }
+        .content code {
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.1em 0.35em;
+        }
+        .content h2 {
+            color: var(--accent);
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+            margin-top: 32px;
+            line-height: 1.35;
+        }
+        .footer {
+            margin-top: 28px;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9em;
+        }
+        .back-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .footer a {
+            color: var(--accent);
+        }
+        @media (max-width: 640px) {
+            body {
+                padding: 16px 12px 28px;
+            }
+            .header {
+                padding: 68px 18px 24px;
+            }
+            .content {
+                padding: 20px;
+            }
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            color-scheme: dark;
+            --bg: #0f1218;
+            --surface: #171b23;
+            --text: #f2f4f7;
+            --muted: #aab3c2;
+            --border: #2a3240;
+            --accent: #ff9a4d;
+            --accent-strong: #ffb274;
+            --accent-soft: rgba(255, 154, 77, 0.14);
+            background:
+                radial-gradient(circle at top left, rgba(255, 154, 77, 0.14), transparent 34rem),
+                linear-gradient(180deg, #141923 0%, var(--bg) 58%, #0c0f14 100%);
+            color: var(--text);
+        }
+        body.dark-mode .header {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.36);
+        }
+        body.dark-mode .dark-mode-toggle {
+            background: rgba(32, 38, 49, 0.82);
+            border-color: var(--border);
+            color: var(--text);
+        }
+        body.dark-mode .title {
+            color: var(--text);
+        }
+        body.dark-mode .meta,
+        body.dark-mode .footer {
+            color: var(--muted);
+        }
+        body.dark-mode .original-link {
+            background: var(--accent);
+            color: #121212;
+        }
+        body.dark-mode .original-link:hover {
+            background: var(--accent-strong);
+        }
+        body.dark-mode .content,
+        body.dark-mode .footer {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+        }
+        body.dark-mode .content h2 {
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+        body.dark-mode .back-link,
+        body.dark-mode .footer a {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle dark mode">🌓</button>
+        <a href="../index.html" class="back-link">← 記事一覧に戻る</a>
+        <h1 class="title">Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release</h1>
+        <div class="meta">
+            投稿日: 2026年12月14日 | ランク: 2
+        </div>
+        <a href="https://gravitylinux.org/blog/m4-release/" target="_blank" class="original-link">元記事を読む</a>
+    </div>
+    
+    <div class="content">
+        <p>Apple Silicon Mac向けLinux移植プロジェクトに関するHacker Newsの議論。従来の「Asahi Linux」と、AI（LLM）を活用して急速に開発を進める新興プロジェクト（Gravity LinuxやAurora Siliconなど）の対比が話題の中心となっています。</p>
+<h2>AI活用による開発の加速と「スロップ（粗悪品）」論争</h2>
+<ul>
+<li><strong>AIの圧倒的なスピード：</strong> LLMを活用することで、GPUドライバのリバースエンジニアリングやハードウェアのサポート（M4/M5世代など）が、従来の人間だけのチームに比べて驚異的な速度で進んでいるという意見が多数あります。</li>
+<li><strong>Asahi Linuxの立場と「AI拒否」：</strong> 先駆者であるAsahi Linuxは、クリーンルーム・リバースエンジニアリングの法的な懸念やポリシーからAIの使用を拒否しています。</li>
+<li><strong>懸念と批判：</strong> 一部のユーザーは、AI生成コードが原因で将来的にハードウェアを破損（ブリック）させたり、Appleがブートローダーをロックする口実を与えたりすることを懸念しています。また、Asahiの未公開ブランチのコードがAIプロジェクトに流用されたのではないかという摩擦も指摘されています。</li>
+</ul>
+<h2>オーディオドライバとハードウェア制御の比較</h2>
+<ul>
+<li><strong>スピーカー安全機能の設計：</strong> Asahiの <code>speakersafetyd</code> はユーザー空間で安全監視を行う構成ですが、Gravity側の <code>beatdropd</code> はよりインラインで高度なDSP（デジタル・シグナル・プロセッサ）処理を行い、音質やスピーカー保護の面で優れているという指摘があります。</li>
+<li><strong>実用性への評価：</strong> 実際にM1からM5までのMacでこれらのディストリビューションを日常的に使用（デイリードライブ）しているユーザーからは、バッテリー持ちやGPUアクセラレーション、オーディオの品質について高い評価が寄せられています。</li>
+</ul>
+<h2>オープンソースとライセンス（GPL）の行方</h2>
+<ul>
+<li><strong>GPLの限界と変化：</strong> AIを活用したフォークプロジェクトが登場したことで、元となったプロジェクトに成果が還元されにくくなっており、従来のGPLが想定していた「オープンソースの協力関係」が変質しつつあるという議論がなされています。</li>
+<li><strong>ユーザーの自由：</strong> 一方で、厳しい「walled garden（囲い込み）」に向かうmacOSからハードウェアを解放し、古いMacの寿命を延ばすためにAIとオープンソースの組み合わせを歓迎する声も根強くあります。</li>
+</ul>
+<h2>まとめ</h2>
+<p>Apple Silicon MacへのLinux移植において、長年困難な基盤作りを担ってきたAsahi Linuxに対し、AI（LLM）の力を借りて最新チップや複雑なGPUドライバのサポートを劇的に加速させる新興プロジェクト（Gravity / Auroraなど）が台頭しています。「AIによるコードの品質や著作権・ポリシー上の懸念」を危惧する声がある一方で、「ハードウェアの寿命を延ばし、ユーザーに開発者としての自由をもたらす強力な手段である」として、AI駆動型のアプローチを支持する意見が大きな注目を集めています。</p>
+    </div>
+    
+    <div class="footer">
+        <p><a href="../rss.xml">RSS フィード</a> | <a href="https://github.com/kj-9/hacker-news-ja-summary">GitHub</a></p>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                darkModeToggle.textContent = '☀️';
+            } else {
+                body.classList.remove('dark-mode');
+                darkModeToggle.textContent = '🌓';
+            }
+        };
+
+        darkModeToggle.addEventListener('click', () => {
+            const isDarkMode = body.classList.contains('dark-mode');
+            const newTheme = isDarkMode ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else if (prefersDark) {
+                applyTheme('dark');
+            }
+        });
+    </script>
+</body>
+</html>
