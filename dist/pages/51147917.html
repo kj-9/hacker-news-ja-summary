@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What if the bottleneck is software demand, not supply? - Hacker News日本語要約</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #fff7ed;
+            --surface: #ffffff;
+            --text: #1f2933;
+            --muted: #667085;
+            --border: #f0dfcf;
+            --accent: #ff6600;
+            --accent-strong: #e45a00;
+            --accent-soft: #fff0e4;
+            --shadow-sm: 0 1px 2px rgba(31, 41, 51, 0.06), 0 1px 3px rgba(31, 41, 51, 0.08);
+            --shadow-md: 0 16px 40px rgba(31, 41, 51, 0.10);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', Roboto, sans-serif;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
+            line-height: 1.75;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(255, 102, 0, 0.14), transparent 34rem),
+                linear-gradient(180deg, #fffaf4 0%, var(--bg) 44%, #fff 100%);
+        }
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,246,237,0.94));
+            border: 1px solid rgba(255, 102, 0, 0.14);
+            border-radius: 8px;
+            padding: 28px 72px 28px 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+        .dark-mode-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            line-height: 1;
+            box-shadow: var(--shadow-sm);
+        }
+        .title {
+            font-size: clamp(1.65rem, 4vw, 2.35rem);
+            line-height: 1.25;
+            margin: 14px 0 12px;
+            color: var(--text);
+        }
+        .meta {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+        .original-link {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            box-shadow: 0 8px 18px rgba(255, 102, 0, 0.22);
+        }
+        .original-link:hover {
+            background: var(--accent-strong);
+        }
+        .content {
+            margin-top: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .content p {
+            margin: 0 0 1.05em;
+        }
+        .content ul,
+        .content ol {
+            padding-left: 1.4rem;
+        }
+        .content li {
+            margin: 0.45em 0;
+        }
+        .content a {
+            color: var(--accent-strong);
+            text-underline-offset: 3px;
+        }
+        .content code {
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.1em 0.35em;
+        }
+        .content h2 {
+            color: var(--accent);
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+            margin-top: 32px;
+            line-height: 1.35;
+        }
+        .footer {
+            margin-top: 28px;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9em;
+        }
+        .back-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .footer a {
+            color: var(--accent);
+        }
+        @media (max-width: 640px) {
+            body {
+                padding: 16px 12px 28px;
+            }
+            .header {
+                padding: 68px 18px 24px;
+            }
+            .content {
+                padding: 20px;
+            }
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            color-scheme: dark;
+            --bg: #0f1218;
+            --surface: #171b23;
+            --text: #f2f4f7;
+            --muted: #aab3c2;
+            --border: #2a3240;
+            --accent: #ff9a4d;
+            --accent-strong: #ffb274;
+            --accent-soft: rgba(255, 154, 77, 0.14);
+            background:
+                radial-gradient(circle at top left, rgba(255, 154, 77, 0.14), transparent 34rem),
+                linear-gradient(180deg, #141923 0%, var(--bg) 58%, #0c0f14 100%);
+            color: var(--text);
+        }
+        body.dark-mode .header {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.36);
+        }
+        body.dark-mode .dark-mode-toggle {
+            background: rgba(32, 38, 49, 0.82);
+            border-color: var(--border);
+            color: var(--text);
+        }
+        body.dark-mode .title {
+            color: var(--text);
+        }
+        body.dark-mode .meta,
+        body.dark-mode .footer {
+            color: var(--muted);
+        }
+        body.dark-mode .original-link {
+            background: var(--accent);
+            color: #121212;
+        }
+        body.dark-mode .original-link:hover {
+            background: var(--accent-strong);
+        }
+        body.dark-mode .content,
+        body.dark-mode .footer {
+            background: rgba(23, 27, 35, 0.88);
+            border-color: var(--border);
+        }
+        body.dark-mode .content h2 {
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+        body.dark-mode .back-link,
+        body.dark-mode .footer a {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button id="darkModeToggle" class="dark-mode-toggle" title="Toggle dark mode">🌓</button>
+        <a href="../index.html" class="back-link">← 記事一覧に戻る</a>
+        <h1 class="title">What if the bottleneck is software demand, not supply?</h1>
+        <div class="meta">
+            投稿日: 2027年01月02日 | ランク: 7
+        </div>
+        <a href="https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/" target="_blank" class="original-link">元記事を読む</a>
+    </div>
+    
+    <div class="content">
+        <p>Hacker Newsのコメント欄では、AIによるソフトウェア開発コストの低下とアプリストアの飽和状態を発端として、<strong>「ソフトウェアの需要はすでに限界に達しているのか、それとも需要の性質が変わっただけなのか」</strong>というテーマについて活発な議論が交わされています。</p>
+<p><summary-style/>に従い、主要なテーマと議論のまとめを以下に示します。</p>
+<hr />
+<h2>1. モバイルアプリの飽和と「需要の誤解」</h2>
+<p>多くのユーザーは、アプリストアのダウンロード数が頭打ちになっていることを指摘しています。
+- <strong>スパムアプリの氾濫</strong>: AIの登場により、誰でも簡単に「クソアプリ（slop）」や既存のコピー製品を量産できるようになりました。その結果、ストアが低品質なアプリで埋め尽くされているだけであり、これは「ソフトウェア需要の消滅」ではなく「低品質な商業用アプリへの関心のなさ」を反映しているに過ぎないという意見が多数派です。
+- <strong>ユーザーの疲弊</strong>: ユーザーはすでに必要なアプリ（数個から数十個）で満足しており、デバイスのストレージ容量やセキュリティ（プライバシー侵害やMDMのリスク）への懸念から、新しいアプリをインストールすることに極めて慎重になっています。</p>
+<h2>2. 個人のための「カスタムソフトウェア（パーソナルオートメーション）」の台頭</h2>
+<p>マスメディアやVC向けの商業的・大規模アプリ市場が停滞する一方で、個人向けのミクロな需要は爆発的に増加しています。
+- <strong>自分だけのツール</strong>: AI（ClaudeやChatGPTなど）の普及により、エンジニアや一部のパワーユーザーは「自分専用のタスク管理」「特定のデータ処理」といった、これまで商業化が不可能だったニッチな課題を解決するアプリを数分で自作するようになりました。
+- <strong>ソフトウェアの「液体化」</strong>: アプリストアで配布するためではなく、個人の問題をその場で解決するための使い捨て、あるいは動的に変化するカスタムツールが主流になりつつあるという指摘があります。</p>
+<h2>3. 「技術（コーディング）」ではなく「アイデアと要件定義」が常にボトルネックだった</h2>
+<p>ソフトウェア開発において、コードを書くこと自体は本来の難所ではなかったという点で多くの開発者の意見が一致しています。
+- <strong>本当に難しいこと</strong>: 本当に価値のあるもの、顧客が本当に求めているもの（プロダクトマーケットフィット）を見極めることや、複雑な組織合意を形成することの方が圧倒的に困難です。
+- <strong>「アイデアの過剰」</strong>: AIによってコードの生産コストがゼロに近づいたことで、「とりあえず動くが、誰も必要としていないもの」を大量に作るスピードが上がっただけであり、本質的なビジネスの難易度は変わっていません。</p>
+<h2>4. B2C vs. B2B（ビジネス向けソフトウェア）</h2>
+<ul>
+<li>B2C（一般消費者向け）市場はレッドオーシャンであり、ユーザーの可処分時間や注意力を奪い合うゼロサムゲームです。</li>
+<li>一方で、B2B（企業向け）市場や業務効率化の分野では、依然として莫大な需要が存在します。ただし、ここでも技術的な実装スピードよりも、セキュリティ、組織の政治、既存システムとの統合、そして「本当にそれを自動化すべきか」という判断が大きな障壁となっています。</li>
+</ul>
+<h2>まとめ</h2>
+<p>Hacker Newsの議論では、AIによる開発の容易化は「ソフトウェアの供給過剰」を引き起こしたものの、それは<strong>「人々が欲しがるもの」の総量が増えたわけではなく、単に誰も求めていない低品質なコードやアプリの生産コストが劇的に下がっただけである</strong>という見方が強くい支持を集めています。今後は、大規模で画一的なアプリストアモデルが衰退し、AIを活用した「極めてニッチで個人的なツールの自作」や、B2Bにおける具体的な業務課題の解決へと、ソフトウェアの価値がシフトしていくと予想されています。</p>
+    </div>
+    
+    <div class="footer">
+        <p><a href="../rss.xml">RSS フィード</a> | <a href="https://github.com/kj-9/hacker-news-ja-summary">GitHub</a></p>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                darkModeToggle.textContent = '☀️';
+            } else {
+                body.classList.remove('dark-mode');
+                darkModeToggle.textContent = '🌓';
+            }
+        };
+
+        darkModeToggle.addEventListener('click', () => {
+            const isDarkMode = body.classList.contains('dark-mode');
+            const newTheme = isDarkMode ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else if (prefersDark) {
+                applyTheme('dark');
+            }
+        });
+    </script>
+</body>
+</html>
